@@ -1,0 +1,134 @@
+project:
+  name: PlantGuard
+  version: "1.0.0"
+  description: "An Intelligent Plant Disease Detection, Segmentation and Severity Estimation System"
+
+paths:
+  data_raw_dir: "data/raw"
+  plantvillage_dir: "data/raw/plantvillage"
+  plantdoc_dir: "data/raw/plantdoc"
+  data_processed_dir: "data/processed"
+  splits_dir: "data/splits"
+  annotations_dir: "data/annotations"
+  sample_images_dir: "data/sample_images"
+  models_dir: "models/classification"
+  checkpoints_dir: "models/checkpoints"
+  metadata_dir: "models/metadata"
+  class_config_path: "config/class_config.json"
+  outputs_dir: "outputs"
+  reports_dir: "outputs/reports"
+  predictions_dir: "outputs/predictions"
+  evaluation_dir: "outputs/evaluation"
+  logs_dir: "outputs/logs"
+
+image:
+  working_size: [256, 256]
+  preserve_aspect_ratio: true
+  padding_color: [0, 0, 0]
+  max_upload_size_mb: 15
+  max_dimension_px: 6000
+  min_dimension_px: 32
+  supported_extensions: [".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"]
+  uniform_std_threshold: 3.0
+
+preprocessing:
+  default_filter: "gaussian"
+  gaussian_kernel_size: 5
+  gaussian_sigma: 0.0
+  median_kernel_size: 5
+  clahe_clip_limit: 2.0
+  clahe_tile_grid_size: [8, 8]
+  use_clahe_for_segmentation: false
+
+hsv:
+  # OpenCV HSV scale: H in [0, 179], S in [0, 255], V in [0, 255]
+  green_leaf_lower: [25, 30, 25]
+  green_leaf_upper: [95, 255, 255]
+  # Broad plant-tissue HSV range including yellow/brown/chlorotic leaf regions
+  leaf_tissue_lower: [10, 25, 20]
+  leaf_tissue_upper: [95, 255, 255]
+  # Candidate symptom ranges inside leaf
+  yellow_chlorosis_lower: [15, 45, 50]
+  yellow_chlorosis_upper: [34, 255, 255]
+  brown_lesion_lower: [5, 40, 20]
+  brown_lesion_upper: [24, 255, 210]
+  dark_necrotic_lower: [0, 0, 0]
+  dark_necrotic_upper: [179, 255, 65]
+
+leaf_segmentation:
+  method: "combined_hsv_otsu"   # options: combined_hsv_otsu, hsv_only, otsu, kmeans
+  morph_kernel_size: 5
+  morph_shape: "ellipse"        # ellipse, rect, cross
+  open_iterations: 1
+  close_iterations: 2
+  min_contour_area_ratio: 0.01
+  max_area_ratio_warning: 0.95
+  min_area_ratio_warning: 0.02
+  kmeans_k: 2
+  single_leaf_mode: true
+  multi_component_ratio_threshold: 0.25
+
+lesion_segmentation:
+  method: "hsv_threshold"       # options: hsv_threshold, kmeans
+  morph_kernel_size: 3
+  morph_shape: "ellipse"
+  open_iterations: 1
+  close_iterations: 1
+  min_lesion_area_px: 12
+  kmeans_clusters: 3
+  include_dark_necrotic: true
+  dark_necrotic_max_v: 65
+  dark_necrotic_min_s: 20
+
+severity:
+  # Exact boundaries:
+  # 0% - 5.00% -> Low
+  # >5.00% - 20.00% -> Moderate
+  # >20.00% - 40.00% -> High
+  # >40.00% -> Very High
+  bands:
+    - name: "Low"
+      max_percent: 5.0
+    - name: "Moderate"
+      max_percent: 20.0
+    - name: "High"
+      max_percent: 40.0
+    - name: "Very High"
+      max_percent: 100.0
+
+classification:
+  model_input_size: [224, 224]
+  active_model_type: "mobilenetv2"   # options: mobilenetv2, baseline_cnn
+  baseline_cnn_model_path: "models/classification/baseline_cnn.keras"
+  mobilenet_model_path: "models/classification/mobilenetv2.keras"
+  metadata_path: "models/metadata/model_metadata.json"
+  confidence_display_precision: 2
+  low_confidence_threshold: 0.60
+  entropy_warning_threshold: 1.20
+
+training:
+  seed: 42
+  batch_size: 32
+  epochs: 8
+  fine_tune_epochs: 5
+  learning_rate: 0.001
+  fine_tune_learning_rate: 0.0001
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  early_stopping_patience: 5
+  use_class_weights: true
+  augmentation:
+    horizontal_flip: true
+    rotation_factor: 0.08
+    zoom_factor: 0.10
+    translation_factor: 0.08
+    brightness_factor: 0.12
+    contrast_factor: 0.12
+
+reporting:
+  generate_pdf: true
+  generate_json: true
+  overlay_alpha: 0.45
+  overlay_color_rgb: [220, 38, 38]
+  contour_color_rgb: [34, 197, 94]

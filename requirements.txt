@@ -1,0 +1,18 @@
+# Core image processing and scientific computing
+opencv-python>=4.10.0
+numpy>=2.0.0
+pandas>=2.2.0
+matplotlib>=3.9.0
+Pillow>=11.0.0
+PyYAML>=6.0.2
+
+# Machine learning and evaluation
+tensorflow>=2.18.0
+scikit-learn>=1.5.0
+
+# User interface and report export
+streamlit>=1.40.0
+fpdf2>=2.8.0
+
+# Automated testing
+pytest>=8.0.0

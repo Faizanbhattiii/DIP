@@ -1,0 +1,51 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Datasets and raw/processed large data
+data/raw/
+data/processed/
+data/splits/*.csv
+data/annotations/leaf_masks/*.png
+data/annotations/lesion_masks/*.png
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/splits/.gitkeep
+!data/annotations/.gitkeep
+!data/annotations/leaf_masks/.gitkeep
+!data/annotations/lesion_masks/.gitkeep
+!data/sample_images/.gitkeep
+
+# Trained models and checkpoints (large binary weights)
+models/classification/*.keras
+models/classification/*.h5
+models/classification/*.weights.h5
+models/checkpoints/
+!models/classification/.gitkeep
+!models/checkpoints/.gitkeep
+!models/metadata/.gitkeep
+
+# Generated outputs, reports, logs
+outputs/reports/*
+outputs/predictions/*
+outputs/evaluation/*
+!outputs/reports/.gitkeep
+!outputs/predictions/.gitkeep
+!outputs/evaluation/.gitkeep
+*.log
+logs/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.pytest_cache/
+.coverage
+htmlcov/

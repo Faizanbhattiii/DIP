@@ -1,0 +1,60 @@
+{
+  "model_name": "Baseline CNN",
+  "model_version": "1.0",
+  "model_path": "E:\\OS\\dip\\models\\classification\\baseline_cnn.keras",
+  "trained_at": "2026-12-15T14:08:03",
+  "classes": [
+    "Potato_Early_blight",
+    "Potato_Late_blight",
+    "Potato_healthy",
+    "Tomato_Bacterial_spot",
+    "Tomato_Early_blight",
+    "Tomato_Late_blight",
+    "Tomato_Leaf_Mold",
+    "Tomato_Septoria_leaf_spot",
+    "Tomato_Spider_mites_Two-spotted_spider_mite",
+    "Tomato_Target_Spot",
+    "Tomato_Tomato_Yellow_Leaf_Curl_Virus",
+    "Tomato_Tomato_mosaic_virus",
+    "Tomato_healthy"
+  ],
+  "class_to_index": {
+    "Potato_Early_blight": 0,
+    "Potato_Late_blight": 1,
+    "Potato_healthy": 2,
+    "Tomato_Bacterial_spot": 3,
+    "Tomato_Early_blight": 4,
+    "Tomato_Late_blight": 5,
+    "Tomato_Leaf_Mold": 6,
+    "Tomato_Septoria_leaf_spot": 7,
+    "Tomato_Spider_mites_Two-spotted_spider_mite": 8,
+    "Tomato_Target_Spot": 9,
+    "Tomato_Tomato_Yellow_Leaf_Curl_Virus": 10,
+    "Tomato_Tomato_mosaic_virus": 11,
+    "Tomato_healthy": 12
+  },
+  "index_to_class": {
+    "0": "Potato_Early_blight",
+    "1": "Potato_Late_blight",
+    "2": "Potato_healthy",
+    "3": "Tomato_Bacterial_spot",
+    "4": "Tomato_Early_blight",
+    "5": "Tomato_Late_blight",
+    "6": "Tomato_Leaf_Mold",
+    "7": "Tomato_Septoria_leaf_spot",
+    "8": "Tomato_Spider_mites_Two-spotted_spider_mite",
+    "9": "Tomato_Target_Spot",
+    "10": "Tomato_Tomato_Yellow_Leaf_Curl_Virus",
+    "11": "Tomato_Tomato_mosaic_virus",
+    "12": "Tomato_healthy"
+  },
+  "input_size": [
+    128,
+    128
+  ],
+  "preprocessing_mode": "rescale_0_1",
+  "seed": 42,
+  "training_duration_sec": 2772.0,
+  "epochs_ran": 6,
+  "batch_size": 64
+}
