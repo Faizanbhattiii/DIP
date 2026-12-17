@@ -483,6 +483,20 @@ def build_report(output_path: Path) -> Path:
         f"(97.14% PlantVillage accuracy), with PlantGuard_Colab_Training.ipynb prepared to retrain all 20 classes on T4 GPU."
     )
 
+    pdf.ln(2)
+    pdf.section_h2("10.2 Source Code Repository")
+    pdf.set_font("Helvetica", "B", 10)
+    pdf.set_text_color(20, 83, 45)
+    pdf.cell(
+        0,
+        7,
+        "GitHub Repository: https://github.com/Faizanbhattiii/DIP.git",
+        link="https://github.com/Faizanbhattiii/DIP.git",
+        new_x="LMARGIN",
+        new_y="NEXT",
+    )
+    pdf.set_text_color(15, 23, 42)
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     pdf.output(str(output_path))
     return output_path
